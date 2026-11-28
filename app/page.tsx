@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { bar } from "@/lib/bar";
-import { prochainesScenes } from "@/lib/dates";
+import { aujourdhuiIso, infoDate, prochainesScenes } from "@/lib/dates";
 
 // Recalcule la prochaine date toutes les heures.
 export const revalidate = 3600;
@@ -15,6 +15,23 @@ export default function Home() {
         ? "demain"
         : `dans ${next.joursRestants} jours`;
 
+  // Calendrier : 3e vendredis (calculés) + dates de karaoké (config), triés.
+  const today = aujourdhuiIso();
+  const agenda = [
+    ...prochainesScenes(6).map((d) => ({ iso: d.iso, type: "Scène ouverte", heure: bar.sceneOuverte.heureAffichee })),
+    ...bar.karaoke.dates
+      .filter((k) => k.date >= today)
+      .map((k) => ({ iso: k.date, type: "Karaoké", heure: k.heure })),
+  ]
+    .sort((a, b) => a.iso.localeCompare(b.iso))
+    .slice(0, 8);
+
+  const maps =
+    bar.googleMaps ||
+    (bar.adresse
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${bar.nom} ${bar.adresse}`)}`
+      : "");
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BarOrPub",
@@ -25,11 +42,11 @@ export default function Home() {
     image: `${bar.url}/ambiance.jpg`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: bar.adresse || undefined,
+      streetAddress: bar.exemple ? undefined : bar.adresse || undefined,
       addressLocality: bar.ville,
       addressCountry: "CH",
     },
-    telephone: bar.telephone || undefined,
+    telephone: bar.exemple ? undefined : bar.telephone || undefined,
     sameAs: [bar.instagram, bar.facebook].filter(Boolean),
   };
 
@@ -37,11 +54,20 @@ export default function Home() {
     <div className="vt min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header className="vt-wrap flex items-baseline justify-between py-6">
+      {bar.exemple && (
+        <p className="bg-[var(--vt-orange)] px-4 py-1.5 text-center text-xs font-semibold text-[#1a0d02]">
+          Version de démonstration : prix, dates de karaoké et coordonnées sont des exemples.
+        </p>
+      )}
+      <header className="vt-wrap flex items-baseline justify-between gap-4 py-6">
         <a href="#top" className="vt-display text-xl no-underline">
           La Viennoise
         </a>
-        <span className="vt-label">{bar.ville}</span>
+        <nav className="vt-label flex gap-5">
+          <a href="#agenda" className="hover:text-[var(--vt-ink)]">Agenda</a>
+          <a href="#carte" className="hover:text-[var(--vt-ink)]">Carte</a>
+          <a href="#contact" className="hover:text-[var(--vt-ink)]">Contact</a>
+        </nav>
       </header>
 
       <main id="top">
@@ -121,19 +147,68 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Infos */}
-        <section id="infos" className="vt-wrap pb-20">
+        {/* Agenda */}
+        <section id="agenda" className="vt-wrap pb-6">
           <div className="vt-row">
-            <h2 className="vt-display text-4xl">Y aller</h2>
-            <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            <h2 className="vt-display text-4xl">Agenda</h2>
+            <ol>
+              {agenda.map((e) => {
+                const d = infoDate(e.iso);
+                return (
+                  <li key={e.iso + e.type} className="flex items-baseline gap-4 border-b border-[var(--vt-line)] py-3 first:pt-0 last:border-0">
+                    <time dateTime={e.iso} className="w-36 shrink-0 first-letter:uppercase sm:w-48">
+                      {d.jourSemaine.slice(0, 3)}. {d.jour} {d.mois}
+                    </time>
+                    <span className="flex-1 font-semibold">{e.type}</span>
+                    <span className="text-[var(--vt-muted)]">{e.heure}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+
+        {/* Carte des boissons */}
+        <section id="carte" className="vt-wrap pb-6">
+          <div className="vt-row">
+            <div>
+              <h2 className="vt-display text-4xl">Carte</h2>
+              <p className="vt-label mt-3">Prix en CHF</p>
+            </div>
+            <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+              {bar.carte.map((c) => (
+                <div key={c.titre}>
+                  <h3 className="vt-label mb-3 text-[var(--vt-orange)]">{c.titre}</h3>
+                  <ul>
+                    {c.items.map((i) => (
+                      <li key={i.nom} className="flex items-baseline gap-3 py-1">
+                        <span>{i.nom}</span>
+                        <span aria-hidden className="min-w-4 flex-1 translate-y-[-0.2em] border-b border-dotted border-[var(--vt-line)]" />
+                        <span className="tabular-nums">{i.prix}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="vt-wrap pb-20">
+          <div className="vt-row">
+            <h2 className="vt-display text-4xl">Contact</h2>
+            <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
               <div>
-                <dt className="vt-label">Adresse</dt>
+                <dt className="vt-label mb-1">Adresse</dt>
                 <dd>
-                  {bar.adresse || `${bar.nom}, ${bar.ville}`}
-                  {bar.googleMaps && (
+                  {bar.nom}
+                  <br />
+                  {bar.adresse || bar.ville}
+                  {maps && (
                     <>
-                      {" "}
-                      <a className="vt-link" href={bar.googleMaps} target="_blank" rel="noopener noreferrer">
+                      <br />
+                      <a className="vt-link" href={maps} target="_blank" rel="noopener noreferrer">
                         Itinéraire
                       </a>
                     </>
@@ -142,22 +217,21 @@ export default function Home() {
               </div>
               {bar.horaires.length > 0 && (
                 <div>
-                  <dt className="vt-label">Horaires</dt>
+                  <dt className="vt-label mb-1">Horaires</dt>
                   {bar.horaires.map((h) => (
-                    <dd key={h.jours}>
-                      {h.jours} : {h.heures}
+                    <dd key={h.jours} className="flex justify-between gap-4 sm:max-w-xs">
+                      <span>{h.jours}</span>
+                      <span className="text-[var(--vt-muted)]">{h.heures}</span>
                     </dd>
                   ))}
                 </div>
               )}
               {(bar.telephone || bar.email) && (
                 <div>
-                  <dt className="vt-label">Contact</dt>
+                  <dt className="vt-label mb-1">Nous joindre</dt>
                   {bar.telephone && (
                     <dd>
-                      <a className="vt-link" href={`tel:${bar.telephone.replace(/\s/g, "")}`}>
-                        {bar.telephone}
-                      </a>
+                      <a className="vt-link" href={`tel:${bar.telephone.replace(/\s/g, "")}`}>{bar.telephone}</a>
                     </dd>
                   )}
                   {bar.email && (
@@ -169,7 +243,7 @@ export default function Home() {
               )}
               {(bar.instagram || bar.facebook) && (
                 <div>
-                  <dt className="vt-label">Suivre</dt>
+                  <dt className="vt-label mb-1">Suivre</dt>
                   {bar.instagram && (
                     <dd>
                       <a className="vt-link" href={bar.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>

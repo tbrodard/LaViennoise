@@ -61,3 +61,23 @@ export function prochainesScenes(n = 4): SceneDate[] {
   }
   return out;
 }
+
+/** Date du jour à Zurich au format AAAA-MM-JJ. */
+export function aujourdhuiIso() {
+  const t = todayInZurich();
+  return new Date(Date.UTC(t.y, t.m, t.d)).toISOString().slice(0, 10);
+}
+
+/** Infos d'affichage pour une date AAAA-MM-JJ. */
+export function infoDate(iso: string) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  const fmt = (o: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("fr-CH", { timeZone: "UTC", ...o }).format(d);
+  return {
+    iso,
+    jourSemaine: fmt({ weekday: "long" }),
+    jour: d.getUTCDate(),
+    mois: fmt({ month: "long" }),
+    complet: fmt({ weekday: "long", day: "numeric", month: "long" }),
+  };
+}
