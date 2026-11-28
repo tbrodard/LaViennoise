@@ -194,6 +194,28 @@ export default function Home() {
           </div>
         </section>
 
+        {/* La salle */}
+        <section id="salle" className="vt-wrap pb-6">
+          <div className="vt-row">
+            <h2 className="vt-display text-4xl">La salle</h2>
+            <div className="grid items-end gap-6 sm:grid-cols-[minmax(0,18rem)_1fr]">
+              <div className="relative aspect-[2/3] overflow-hidden">
+                <Image
+                  src="/flechettes.jpg"
+                  alt="La borne de fléchettes électronique de La Viennoise"
+                  fill
+                  sizes="(min-width: 640px) 18rem, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="max-w-sm text-lg">
+                Pierre apparente, vitraux, scène au fond. Et une borne de fléchettes pour patienter
+                entre deux morceaux.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Contact */}
         <section id="contact" className="vt-wrap pb-20">
           <div className="vt-row">
