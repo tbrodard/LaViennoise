@@ -2,7 +2,7 @@
 // Un champ laissé vide ("") n'est simplement pas affiché sur le site.
 
 export const bar = {
-  // ⚠ true = prix, dates de karaoké et coordonnées ci-dessous sont des EXEMPLES.
+  // ⚠ true = prix, horaires et dates de karaoké ci-dessous sont des EXEMPLES.
   // Un bandeau « version de démonstration » s'affiche tant que c'est true.
   // Remplace les valeurs par les vraies, puis passe à false.
   exemple: true,
@@ -13,9 +13,9 @@ export const bar = {
   url: "https://laviennoise.ch", // à adapter au vrai domaine
 
   // ── Contact ──
-  adresse: "Rue de Vevey 1, 1630 Bulle", // EXEMPLE
-  telephone: "+41 26 000 00 00", // EXEMPLE
-  email: "bonjour@laviennoise.ch", // EXEMPLE
+  adresse: "Rue de Gruyères 90, 1630 Bulle", // repris de helvix-gastro.vercel.app, à confirmer
+  telephone: "+41 79 766 63 00", // repris de helvix-gastro.vercel.app, à confirmer
+  email: "", // à renseigner
   instagram: "", // ex. "https://instagram.com/laviennoise"
   facebook: "", // ex. "https://facebook.com/laviennoise"
   googleMaps: "", // si vide, un lien Google Maps est généré depuis l'adresse
