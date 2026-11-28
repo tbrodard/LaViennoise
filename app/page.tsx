@@ -231,6 +231,7 @@ export default function Home() {
                   <dt className="vt-label mb-1">Nous joindre</dt>
                   {bar.telephone && (
                     <dd>
+                      {bar.contactNom && <>{bar.contactNom} · </>}
                       <a className="vt-link" href={`tel:${bar.telephone.replace(/\s/g, "")}`}>{bar.telephone}</a>
                     </dd>
                   )}
