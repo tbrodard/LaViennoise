@@ -79,3 +79,28 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   .glow, .rise { animation: none; }
 }
+
+/* --- Site vitrine : styles propres (ne touchent pas l'appli fidélité) --- */
+.vt {
+  --vt-bg: #0b0f20;
+  --vt-surface: #131a36;
+  --vt-ink: #efe7d4;
+  --vt-muted: #a8a794;
+  --vt-line: rgba(239, 231, 212, 0.18);
+  --vt-orange: #f08a24;
+  background: var(--vt-bg);
+  color: var(--vt-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.55;
+}
+.vt a { color: inherit; }
+.vt :focus-visible { outline: 2px solid var(--vt-orange); outline-offset: 3px; }
+.vt-wrap { max-width: 68rem; margin: 0 auto; padding-inline: 1.25rem; }
+.vt-display { font-family: var(--font-display), system-ui, sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; text-wrap: balance; }
+.vt-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vt-muted); }
+.vt-btn { display: inline-block; padding: 0.9rem 1.4rem; background: var(--vt-orange); color: #1a0d02 !important; font-weight: 700; text-decoration: none; border-radius: 2px; transition: transform 0.15s; }
+.vt-btn:hover { transform: translateY(-2px); }
+.vt-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--vt-line); }
+.vt-link:hover { text-decoration-color: var(--vt-orange); }
+.vt-row { display: grid; gap: 0.5rem 2rem; padding-block: 1.5rem; border-top: 1px solid var(--vt-line); }
+@media (min-width: 48rem) { .vt-row { grid-template-columns: 14rem 1fr; } }

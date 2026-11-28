@@ -6,19 +6,14 @@ import { prochainesScenes } from "@/lib/dates";
 // Recalcule la prochaine date toutes les heures.
 export const revalidate = 3600;
 
-const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 font-semibold text-bg transition hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
-const btnGhost =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-cream/30 px-7 py-3.5 font-semibold text-cream transition hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
-
 export default function Home() {
   const [next] = prochainesScenes(1);
   const quand =
     next.joursRestants === 0
-      ? "C'est ce soir !"
+      ? "ce soir"
       : next.joursRestants === 1
-        ? "C'est demain !"
-        : `Dans ${next.joursRestants} jours`;
+        ? "demain"
+        : `dans ${next.joursRestants} jours`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -39,156 +34,164 @@ export default function Home() {
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <div className="vt min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-cream/10 bg-bg/80 backdrop-blur-md">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3.5">
-          <a href="#top" className="font-display text-xl font-bold text-gold">
-            La Viennoise
-          </a>
-          <Link
-            href="/evenements"
-            className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-bg hover:bg-gold-light"
-          >
-            S&apos;inscrire
-          </Link>
-        </nav>
+      <header className="vt-wrap flex items-baseline justify-between py-6">
+        <a href="#top" className="vt-display text-xl no-underline">
+          La Viennoise
+        </a>
+        <span className="vt-label">{bar.ville}</span>
       </header>
 
       <main id="top">
-        {/* Hero */}
-        <section className="relative flex min-h-[85svh] items-end overflow-hidden pb-16 pt-32 md:items-center md:pb-0">
-          <Image
-            src="/ambiance.jpg"
-            alt="L'intérieur de La Viennoise : murs en pierre, vitraux et scène bleutée"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[50%_88%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-bg/20" />
-          <div className="absolute inset-0 bg-gradient-to-r from-bg/80 via-transparent to-transparent" />
-
-          <div className="relative mx-auto w-full max-w-5xl px-5">
-            <p className="rise mb-4 text-sm font-medium uppercase tracking-[0.25em] text-gold">
-              Café-bar · {bar.ville}
-            </p>
-            <h1 className="font-display rise rise-2 max-w-3xl text-5xl font-bold leading-[1.05] sm:text-6xl md:text-7xl">
-              Ici, on chante.
+        {/* Hero : le texte à gauche, la photo cadrée à droite */}
+        <section className="vt-wrap grid items-end gap-10 pb-20 pt-8 md:grid-cols-[1.1fr_0.9fr] md:pt-16">
+          <div>
+            <p className="vt-label mb-6">Karaoké · Scène ouverte</p>
+            <h1 className="vt-display text-[clamp(3rem,9vw,6.5rem)]">
+              Le micro
               <br />
-              <span className="text-gold">Ici, on joue.</span>
+              est ouvert.
             </h1>
-            <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
-              <a href="#scene-ouverte" className={btnPrimary}>
-                🎸 Scène ouverte
-              </a>
-              <a href="#karaoke" className={btnGhost}>
-                🎤 Karaoké
-              </a>
-            </div>
+            <p className="mt-8 max-w-md text-lg text-[var(--vt-muted)]">
+              Un café-bar de Bulle où l&apos;on vient chanter, jouer, ou écouter ceux qui osent. Pierre
+              apparente, vitraux, scène au fond de la salle.
+            </p>
+            <a href="#scene-ouverte" className="vt-btn mt-8">
+              Prochaine date : {next.jour} {next.moisCourt}
+            </a>
+          </div>
+          <div className="relative aspect-[4/5] overflow-hidden md:aspect-[3/4]">
+            <Image
+              src="/ambiance.jpg"
+              alt="La salle de La Viennoise : murs en pierre, vitraux et scène éclairée en bleu"
+              fill
+              priority
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="object-cover object-[50%_85%]"
+            />
           </div>
         </section>
 
-        {/* Karaoké */}
-        <section id="karaoke" className="mx-auto max-w-5xl px-5 py-20">
-          <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-gold">Karaoké</p>
-          <h2 className="font-display text-4xl font-bold md:text-5xl">
-            Le micro est à toi. <span className="text-gold">🎤</span>
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg text-cream-muted">
-            Des classiques français aux tubes qu&apos;on hurle en chœur : personne ne juge, tout le
-            bar reprend le refrain. Inscris-toi au bar et c&apos;est à toi.
-          </p>
-          <p className="mt-6 inline-block rounded-xl border border-gold/40 bg-bg-card px-5 py-3 text-gold-light">
-            📅 {bar.karaoke.quand}
-          </p>
-        </section>
+        {/* Programme : une liste, pas des cartes */}
+        <section id="karaoke" className="vt-wrap pb-6">
+          <h2 className="vt-label mb-6">Au programme</h2>
 
-        {/* Scène ouverte */}
-        <section id="scene-ouverte" className="bg-bg-card py-20">
-          <div className="mx-auto max-w-5xl px-5">
-            <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-gold">
-              Scène ouverte
-            </p>
-            <h2 className="font-display text-4xl font-bold md:text-5xl">
-              Chaque 3<sup className="text-3xl">e</sup> vendredi du mois,{" "}
-              <span className="text-gold">la scène est à vous.</span>
-            </h2>
-            <p className="mt-6 max-w-2xl text-lg text-cream-muted">
-              Musiciens, chanteurs, débutants ou confirmés : viens jouer quelques morceaux devant un
-              public bienveillant. Sono et micros sur place.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-6 rounded-2xl bg-wine p-6 ring-1 ring-gold/50">
-              <time dateTime={next.iso} className="font-display text-gold">
-                <span className="block text-6xl font-bold leading-none">{next.jour}</span>
-                <span className="block text-xl capitalize text-cream">{next.mois}</span>
-              </time>
-              <div>
-                <p className="text-lg">
-                  Prochaine soirée : <strong className="capitalize">{next.complet}</strong> dès{" "}
-                  {bar.sceneOuverte.heureAffichee}
-                </p>
-                <p className="mt-1 text-sm font-semibold text-gold">{quand}</p>
-              </div>
+          <div className="vt-row">
+            <h3 className="vt-display text-4xl">Karaoké</h3>
+            <div>
+              <p className="max-w-xl text-lg">
+                Des classiques français aux tubes qu&apos;on reprend en chœur. Tu t&apos;inscris au bar,
+                on t&apos;appelle, le micro est à toi. Personne ne juge.
+              </p>
+              <p className="mt-3 text-[var(--vt-muted)]">{bar.karaoke.quand}</p>
             </div>
+          </div>
 
-            <Link href="/evenements" className={`${btnPrimary} mt-8`}>
-              🎸 Je m&apos;inscris pour jouer
-            </Link>
+          <div id="scene-ouverte" className="vt-row">
+            <h3 className="vt-display text-4xl">
+              Scène
+              <br />
+              ouverte
+            </h3>
+            <div>
+              <p className="max-w-xl text-lg">
+                Chaque 3<sup>e</sup> vendredi du mois, dès {bar.sceneOuverte.heureAffichee}. Musiciens,
+                chanteurs, débutants ou confirmés : viens jouer quelques morceaux. Sono, micros et
+                batterie sur place.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-end gap-x-8 gap-y-4 bg-[var(--vt-surface)] p-6">
+                <time dateTime={next.iso} className="vt-display text-[var(--vt-orange)]">
+                  <span className="block text-7xl">{next.jour}</span>
+                  <span className="block text-2xl capitalize">{next.mois}</span>
+                </time>
+                <p className="pb-1">
+                  <span className="first-letter:uppercase inline-block">{next.complet}</span>, {quand}.
+                  <br />
+                  <span className="text-[var(--vt-muted)]">Dès {bar.sceneOuverte.heureAffichee}.</span>
+                </p>
+              </div>
+
+              <Link href="/evenements" className="vt-btn mt-6">
+                S&apos;inscrire pour jouer
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* Infos */}
-        <section id="infos" className="mx-auto max-w-5xl px-5 py-20">
-          <h2 className="font-display text-3xl font-bold">Viens nous voir</h2>
-          <ul className="mt-6 space-y-2 text-lg text-cream-muted">
-            <li>📍 {bar.adresse || `${bar.nom}, ${bar.ville}`}</li>
-            {bar.telephone && (
-              <li>
-                📞{" "}
-                <a className="hover:text-gold" href={`tel:${bar.telephone.replace(/\s/g, "")}`}>
-                  {bar.telephone}
-                </a>
-              </li>
-            )}
-            {bar.horaires.map((h) => (
-              <li key={h.jours}>
-                🕗 {h.jours} : {h.heures}
-              </li>
-            ))}
-            {bar.googleMaps && (
-              <li>
-                <a className="text-gold hover:underline" href={bar.googleMaps} target="_blank" rel="noopener noreferrer">
-                  Itinéraire →
-                </a>
-              </li>
-            )}
-            {bar.instagram && (
-              <li>
-                <a className="text-gold hover:underline" href={bar.instagram} target="_blank" rel="noopener noreferrer">
-                  Instagram
-                </a>
-              </li>
-            )}
-            {bar.facebook && (
-              <li>
-                <a className="text-gold hover:underline" href={bar.facebook} target="_blank" rel="noopener noreferrer">
-                  Facebook
-                </a>
-              </li>
-            )}
-          </ul>
+        <section id="infos" className="vt-wrap pb-20">
+          <div className="vt-row">
+            <h2 className="vt-display text-4xl">Y aller</h2>
+            <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              <div>
+                <dt className="vt-label">Adresse</dt>
+                <dd>
+                  {bar.adresse || `${bar.nom}, ${bar.ville}`}
+                  {bar.googleMaps && (
+                    <>
+                      {" "}
+                      <a className="vt-link" href={bar.googleMaps} target="_blank" rel="noopener noreferrer">
+                        Itinéraire
+                      </a>
+                    </>
+                  )}
+                </dd>
+              </div>
+              {bar.horaires.length > 0 && (
+                <div>
+                  <dt className="vt-label">Horaires</dt>
+                  {bar.horaires.map((h) => (
+                    <dd key={h.jours}>
+                      {h.jours} : {h.heures}
+                    </dd>
+                  ))}
+                </div>
+              )}
+              {(bar.telephone || bar.email) && (
+                <div>
+                  <dt className="vt-label">Contact</dt>
+                  {bar.telephone && (
+                    <dd>
+                      <a className="vt-link" href={`tel:${bar.telephone.replace(/\s/g, "")}`}>
+                        {bar.telephone}
+                      </a>
+                    </dd>
+                  )}
+                  {bar.email && (
+                    <dd>
+                      <a className="vt-link" href={`mailto:${bar.email}`}>{bar.email}</a>
+                    </dd>
+                  )}
+                </div>
+              )}
+              {(bar.instagram || bar.facebook) && (
+                <div>
+                  <dt className="vt-label">Suivre</dt>
+                  {bar.instagram && (
+                    <dd>
+                      <a className="vt-link" href={bar.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+                    </dd>
+                  )}
+                  {bar.facebook && (
+                    <dd>
+                      <a className="vt-link" href={bar.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+                    </dd>
+                  )}
+                </div>
+              )}
+            </dl>
+          </div>
         </section>
       </main>
 
-      <footer className="border-t border-cream/10 px-5 py-8 text-center text-xs text-cream-muted">
-        <p>L&apos;abus d&apos;alcool est dangereux pour la santé. À consommer avec modération.</p>
+      <footer className="vt-wrap pb-10 text-xs text-[var(--vt-muted)]">
+        <p className="border-t border-[var(--vt-line)] pt-6">
+          L&apos;abus d&apos;alcool est dangereux pour la santé. À consommer avec modération.
+        </p>
       </footer>
-    </>
+    </div>
   );
 }

@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { bar } from "@/lib/bar";
+
+const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["800"], variable: "--font-display" });
+const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(bar.url),
@@ -31,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className="h-full">
+    <html lang="fr" className={`h-full ${display.variable} ${body.variable}`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
