@@ -1,10 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { bar } from "@/lib/bar";
 
 export const metadata: Metadata = {
-  title: "La Viennoise à Bulle",
-  description: "Café bar — karaoké & scène ouverte",
+  metadataBase: new URL(bar.url),
+  title: {
+    default: "La Viennoise à Bulle — Café-bar, karaoké & scène ouverte",
+    template: "%s · La Viennoise Bulle",
+  },
+  description:
+    "Café-bar à Bulle (Gruyère) : soirées karaoké et scène ouverte pour musiciens chaque 3e vendredi du mois. Viens chanter, jouer ou simplement profiter.",
+  keywords: ["bar Bulle", "karaoké Bulle", "scène ouverte Bulle", "concert Gruyère", "La Viennoise"],
   manifest: "/manifest.json",
+  openGraph: {
+    type: "website",
+    locale: "fr_CH",
+    siteName: "La Viennoise",
+    title: "La Viennoise à Bulle — Karaoké & scène ouverte",
+    description: "Karaoké et scène ouverte chaque 3e vendredi du mois. Viens chanter, viens jouer !",
+    images: [{ url: "/ambiance.jpg", width: 2576, height: 1932, alt: "Ambiance à La Viennoise" }],
+  },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {

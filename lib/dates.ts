@@ -1,0 +1,63 @@
+// Calcul des « 3ᵉ vendredis du mois » (scène ouverte), en heure de Suisse.
+
+const TZ = "Europe/Zurich";
+
+/** Date du jour à Zurich, sans l'heure (année, mois 0-11, jour). */
+function todayInZurich() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const get = (t: string) => Number(parts.find((p) => p.type === t)!.value);
+  return { y: get("year"), m: get("month") - 1, d: get("day") };
+}
+
+/** Jour du mois du 3ᵉ vendredi. */
+function thirdFridayDay(year: number, month: number) {
+  const firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay(); // 0 = dim
+  const firstFriday = 1 + ((5 - firstDow + 7) % 7);
+  return firstFriday + 14;
+}
+
+export interface SceneDate {
+  iso: string; // 2026-12-18
+  jour: number;
+  mois: string; // « décembre »
+  moisCourt: string; // « déc. »
+  complet: string; // « vendredi 18 décembre »
+  joursRestants: number;
+}
+
+/** Les n prochains 3ᵉ vendredis (aujourd'hui inclus s'il en est un). */
+export function prochainesScenes(n = 4): SceneDate[] {
+  const t = todayInZurich();
+  const todayUtc = Date.UTC(t.y, t.m, t.d);
+  const out: SceneDate[] = [];
+  let y = t.y;
+  let m = t.m;
+  while (out.length < n) {
+    const d = thirdFridayDay(y, m);
+    const utc = Date.UTC(y, m, d);
+    if (utc >= todayUtc) {
+      const date = new Date(utc);
+      const fmt = (o: Intl.DateTimeFormatOptions) =>
+        new Intl.DateTimeFormat("fr-CH", { timeZone: "UTC", ...o }).format(date);
+      out.push({
+        iso: date.toISOString().slice(0, 10),
+        jour: d,
+        mois: fmt({ month: "long" }),
+        moisCourt: fmt({ month: "short" }),
+        complet: fmt({ weekday: "long", day: "numeric", month: "long" }),
+        joursRestants: Math.round((utc - todayUtc) / 86_400_000),
+      });
+    }
+    m += 1;
+    if (m > 11) {
+      m = 0;
+      y += 1;
+    }
+  }
+  return out;
+}
