@@ -2,10 +2,8 @@
 // Un champ laissé vide ("") n'est simplement pas affiché sur le site.
 
 export const bar = {
-  // ⚠ true = les horaires d'ouverture ci-dessous sont des EXEMPLES.
-  // Un bandeau « version de démonstration » s'affiche tant que c'est true.
-  // Remplace les valeurs par les vraies, puis passe à false.
-  exemple: true,
+  // true = bandeau « version de démonstration » (horaires d'exemple). Horaires réels : false.
+  exemple: false,
 
   nom: "La Viennoise",
   ville: "Bulle",
@@ -17,25 +15,25 @@ export const bar = {
   telephone: "+41 79 766 64 00",
   contactNom: "Maxime Lafranchi", // gérant, affiché dans Contact (laisser vide pour ne pas l'afficher)
   email: "", // à renseigner
-  instagram: "", // ex. "https://instagram.com/laviennoise"
+  instagram: "https://www.instagram.com/viennoisebulle",
   facebook: "", // ex. "https://facebook.com/laviennoise"
   googleMaps: "", // si vide, un lien Google Maps est généré depuis l'adresse
   horaires: [
-    // EXEMPLE
-    { jours: "Mardi – Jeudi", heures: "17h – 00h" },
-    { jours: "Vendredi – Samedi", heures: "17h – 02h" },
-    { jours: "Dimanche – Lundi", heures: "Fermé" },
+    { jours: "Lundi – Jeudi", heures: "6h – 24h" },
+    { jours: "Vendredi", heures: "6h – 2h" },
+    { jours: "Samedi", heures: "8h – 2h" },
+    { jours: "Dimanche", heures: "8h – 24h" },
   ] as { jours: string; heures: string }[],
 
   // ── Agenda (karaoké : 2e vendredi, scène ouverte : 3e vendredi, calculés tout seuls) ──
   sceneOuverte: {
     // Calculé automatiquement : chaque 3e vendredi du mois.
-    heureAffichee: "20h", // à confirmer
+    heureAffichee: "20h30",
   },
   karaoke: {
     // Calculé automatiquement : chaque 2e vendredi du mois.
     quand: "Chaque 2ᵉ vendredi du mois",
-    heureAffichee: "", // heure de début, ex. "21h" (vide = non affichée)
+    heureAffichee: "21h", // heure de début, ex. "21h" (vide = non affichée)
   },
 
   // ── Carte des boissons (prix en CHF) ──
