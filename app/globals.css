@@ -80,27 +80,64 @@ html { scroll-behavior: smooth; }
   .glow, .rise { animation: none; }
 }
 
-/* --- Site vitrine : styles propres (ne touchent pas l'appli fidélité) --- */
+/* --- Site vitrine : « vitrail » (panneaux colorés séparés par des filets noirs) --- */
 .vt {
-  --vt-bg: #0b0f20;
-  --vt-surface: #131a36;
-  --vt-ink: #efe7d4;
-  --vt-muted: #a8a794;
-  --vt-line: rgba(239, 231, 212, 0.18);
-  --vt-orange: #f08a24;
-  background: var(--vt-bg);
-  color: var(--vt-ink);
+  --k: #0b0b0e;
+  --blue: #2430ff;
+  --orange: #ff8a1f;
+  --sand: #d9c59c;
+  --paper: #f4eedd;
+  --ink: #0b0b0e;
+  --gap: 6px;
+  background: var(--k);
+  color: var(--paper);
   font-family: var(--font-body), system-ui, sans-serif;
-  line-height: 1.55;
+  line-height: 1.5;
+  padding: var(--gap);
 }
 .vt a { color: inherit; }
-.vt :focus-visible { outline: 2px solid var(--vt-orange); outline-offset: 3px; }
-.vt-wrap { max-width: 68rem; margin: 0 auto; padding-inline: 1.25rem; }
-.vt-display { font-family: var(--font-display), system-ui, sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; text-wrap: balance; }
-.vt-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vt-muted); }
-.vt-btn { display: inline-block; padding: 0.9rem 1.4rem; background: var(--vt-orange); color: #1a0d02 !important; font-weight: 700; text-decoration: none; border-radius: 2px; transition: transform 0.15s; }
-.vt-btn:hover { transform: translateY(-2px); }
-.vt-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--vt-line); }
-.vt-link:hover { text-decoration-color: var(--vt-orange); }
-.vt-row { display: grid; gap: 0.5rem 2rem; padding-block: 1.5rem; border-top: 1px solid var(--vt-line); }
-@media (min-width: 48rem) { .vt-row { grid-template-columns: 14rem 1fr; } }
+.vt :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.vt-d {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.vt-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+.vt-pane { padding: clamp(1.25rem, 4vw, 2.5rem); min-width: 0; }
+.pane-blue { background: var(--blue); color: #fff; }
+.pane-orange { background: var(--orange); color: var(--ink); }
+.pane-sand { background: var(--sand); color: var(--ink); }
+.pane-paper { background: var(--paper); color: var(--ink); }
+.pane-ink { background: #15151c; color: var(--paper); }
+.vt-lbl { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.vt-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: 0.7rem 1.25rem;
+  font-weight: 700; text-decoration: none;
+  border: 3px solid var(--ink); background: var(--ink); color: var(--paper) !important;
+}
+.vt-btn.alt { background: transparent; color: var(--ink) !important; }
+.vt-btn:hover { background: var(--paper); color: var(--ink) !important; }
+.vt-checker {
+  height: 1.5rem;
+  background: repeating-conic-gradient(var(--k) 0 25%, var(--paper) 0 50%) 0 0 / 1.5rem 1.5rem;
+}
+.vt-mark {
+  display: inline-block; width: 1.15rem; height: 1.15rem; flex: none;
+  background: repeating-conic-gradient(var(--k) 0 25%, var(--paper) 0 50%) 0 0 / 0.575rem 0.575rem;
+  border: 2px solid var(--paper);
+}
+.vt-photo { position: relative; overflow: hidden; background: var(--k); min-height: 22rem; }
+.vt-photo::after { content: ""; position: absolute; inset: 0.75rem; border: 3px solid var(--orange); pointer-events: none; }
+.vt-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+@media (min-width: 48rem) {
+  .vt-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 56rem) {
+  .vt-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .vt-hero .vt-photo { grid-column: 1 / -1; grid-row: 2; min-height: 0; aspect-ratio: 21 / 9; }
+}

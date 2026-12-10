@@ -79,5 +79,6 @@ export function infoDate(iso: string) {
     jour: d.getUTCDate(),
     mois: fmt({ month: "long" }),
     complet: fmt({ weekday: "long", day: "numeric", month: "long" }),
+    courte: fmt({ weekday: "short", day: "numeric", month: "short" }),
   };
 }
