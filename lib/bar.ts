@@ -16,7 +16,7 @@ export const bar = {
   contactNom: "Maxime Lafranchi", // gérant, affiché dans Contact (laisser vide pour ne pas l'afficher)
   email: "", // à renseigner
   instagram: "https://www.instagram.com/viennoisebulle",
-  facebook: "", // ex. "https://facebook.com/laviennoise"
+  facebook: "https://www.facebook.com/share/1LMLJiFfzq/",
   googleMaps: "", // si vide, un lien Google Maps est généré depuis l'adresse
   horaires: [
     { jours: "Lundi – Jeudi", heures: "6h – 24h" },
