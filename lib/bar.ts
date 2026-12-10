@@ -8,7 +8,7 @@ export const bar = {
   nom: "La Viennoise",
   ville: "Bulle",
   region: "Gruyère · Fribourg",
-  url: "https://laviennoise.ch", // à adapter au vrai domaine
+  url: "https://viennoise.ch",
 
   // ── Contact ──
   adresse: "Rue de Gruyères 90, 1630 Bulle", // repris de helvix-gastro.vercel.app, à confirmer
