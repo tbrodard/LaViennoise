@@ -15,7 +15,7 @@ export const bar = {
   // ── Contact ──
   adresse: "Rue de Gruyères 90, 1630 Bulle", // repris de helvix-gastro.vercel.app, à confirmer
   telephone: "+41 79 766 64 00",
-  contactNom: "Maxime", // personne à joindre (laisser vide pour ne pas l'afficher)
+  contactNom: "Maxime Lafranchi", // gérant, affiché dans Contact (laisser vide pour ne pas l'afficher)
   email: "", // à renseigner
   instagram: "", // ex. "https://instagram.com/laviennoise"
   facebook: "", // ex. "https://facebook.com/laviennoise"

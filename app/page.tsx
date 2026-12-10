@@ -103,7 +103,7 @@ export default function Home() {
                 )}
                 {tel && (
                   <a href={`tel:${tel}`} className="vt-btn alt">
-                    Appeler{bar.contactNom ? ` ${bar.contactNom}` : ""}
+                    Appeler{bar.contactNom ? ` ${bar.contactNom.split(" ")[0]}` : ""}
                   </a>
                 )}
                 {maps && (
@@ -262,7 +262,7 @@ export default function Home() {
                   <dt className="vt-lbl mb-1">Nous joindre</dt>
                   {bar.telephone && (
                     <dd className="text-lg">
-                      {bar.contactNom && <>{bar.contactNom} · </>}
+                      {bar.contactNom && <>{bar.contactNom}, gérant<br /></>}
                       <a className="vt-link font-bold" href={`tel:${tel}`}>{bar.telephone}</a>
                     </dd>
                   )}
