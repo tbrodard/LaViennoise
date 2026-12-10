@@ -14,11 +14,11 @@ function todayInZurich() {
   return { y: get("year"), m: get("month") - 1, d: get("day") };
 }
 
-/** Jour du mois du 3ᵉ vendredi. */
-function thirdFridayDay(year: number, month: number) {
+/** Jour du mois du n-ième vendredi (rang 1 = premier). */
+function nthFridayDay(year: number, month: number, rang: number) {
   const firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay(); // 0 = dim
   const firstFriday = 1 + ((5 - firstDow + 7) % 7);
-  return firstFriday + 14;
+  return firstFriday + 7 * (rang - 1);
 }
 
 export interface SceneDate {
@@ -30,15 +30,15 @@ export interface SceneDate {
   joursRestants: number;
 }
 
-/** Les n prochains 3ᵉ vendredis (aujourd'hui inclus s'il en est un). */
-export function prochainesScenes(n = 4): SceneDate[] {
+/** Les n prochains vendredis de rang `rang` du mois (aujourd'hui inclus). */
+function prochainsVendredis(rang: number, n: number): SceneDate[] {
   const t = todayInZurich();
   const todayUtc = Date.UTC(t.y, t.m, t.d);
   const out: SceneDate[] = [];
   let y = t.y;
   let m = t.m;
   while (out.length < n) {
-    const d = thirdFridayDay(y, m);
+    const d = nthFridayDay(y, m, rang);
     const utc = Date.UTC(y, m, d);
     if (utc >= todayUtc) {
       const date = new Date(utc);
@@ -60,6 +60,16 @@ export function prochainesScenes(n = 4): SceneDate[] {
     }
   }
   return out;
+}
+
+/** Scène ouverte : chaque 3ᵉ vendredi du mois. */
+export function prochainesScenes(n = 4): SceneDate[] {
+  return prochainsVendredis(3, n);
+}
+
+/** Karaoké : chaque 2ᵉ vendredi du mois. */
+export function prochainsKaraokes(n = 4): SceneDate[] {
+  return prochainsVendredis(2, n);
 }
 
 /** Date du jour à Zurich au format AAAA-MM-JJ. */

@@ -1,20 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { bar } from "@/lib/bar";
-import { aujourdhuiIso, infoDate, prochainesScenes } from "@/lib/dates";
+import { aujourdhuiIso, infoDate, prochainesScenes, prochainsKaraokes } from "@/lib/dates";
 
 // Recalcule les dates toutes les heures.
 export const revalidate = 3600;
 
 export default function Home() {
-  // Agenda : 3e vendredis (calculés) + dates de karaoké (config), triés.
+  // Agenda : karaoké (2e vendredi) + scène ouverte (3e vendredi), calculés et triés.
   const today = aujourdhuiIso();
   const agenda = [
-    ...prochainesScenes(6).map((d) => ({ iso: d.iso, type: "Scène ouverte", heure: bar.sceneOuverte.heureAffichee })),
-    ...bar.karaoke.dates
-      .filter((k) => k.date >= today)
-      .map((k) => ({ iso: k.date, type: "Karaoké", heure: k.heure })),
+    ...prochainsKaraokes(5).map((d) => ({ iso: d.iso, type: "Karaoké", heure: bar.karaoke.heureAffichee })),
+    ...prochainesScenes(5).map((d) => ({ iso: d.iso, type: "Scène ouverte", heure: bar.sceneOuverte.heureAffichee })),
   ]
+    .filter((e) => e.iso >= today)
     .sort((a, b) => a.iso.localeCompare(b.iso))
     .slice(0, 8);
 
@@ -54,7 +53,7 @@ export default function Home() {
 
       {bar.exemple && (
         <p className="pane-orange mb-[var(--gap)] px-4 py-1.5 text-center text-xs font-bold">
-          Version de démonstration : prix, horaires et dates de karaoké sont des exemples.
+          Version de démonstration : les horaires d&apos;ouverture sont des exemples.
         </p>
       )}
 
@@ -93,7 +92,7 @@ export default function Home() {
               </p>
               <p className="vt-d mt-3 text-[clamp(2.2rem,8vw,4.2rem)]">{nextInfo.courte}</p>
               <p className="mt-2 text-lg font-semibold">
-                {next.type} dès {next.heure} · {bar.adresse || bar.ville}
+                {next.type}{next.heure ? ` dès ${next.heure}` : ""} · {bar.adresse || bar.ville}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 {next.type === "Scène ouverte" && (
