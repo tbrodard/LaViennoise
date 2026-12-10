@@ -228,6 +228,26 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Club de pétanque */}
+          <section className="vt-grid vt-two">
+            <div className="vt-pane pane-sand flex items-center justify-center">
+              <Image
+                src="/petanque.jpg"
+                alt="Logo de l'Amicale Pétanque de la Viennoise Bulle : un bouledogue qui tient une boule"
+                width={700}
+                height={684}
+                sizes="(min-width: 48rem) 40vw, 80vw"
+                className="h-auto w-full max-w-xs"
+              />
+            </div>
+            <div className="vt-pane pane-ink">
+              <h2 className="vt-d text-[clamp(2rem,6vw,3.5rem)]">Amicale Pétanque</h2>
+              <p className="mt-5 max-w-xl text-xl">
+                L&apos;Amicale Pétanque de la Viennoise se retrouve au bar.
+              </p>
+            </div>
+          </section>
+
           {/* Contact */}
           <section id="contact" className="vt-pane pane-paper">
             <h2 className="vt-d text-[clamp(2rem,6vw,3.5rem)]">Contact</h2>
