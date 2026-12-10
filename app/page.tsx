@@ -206,21 +206,24 @@ export default function Home() {
           </section>
 
           {/* La salle */}
-          <section className="vt-grid vt-two">
-            <div className="vt-photo aspect-[4/5] md:aspect-auto md:min-h-[28rem]">
-              <Image
-                src="/flechettes.jpg"
-                alt="La borne de fléchettes électronique de La Viennoise"
-                fill
-                sizes="(min-width: 48rem) 50vw, 100vw"
-                className="object-cover"
-              />
+          <section className="vt-grid">
+            <div className="flex snap-x snap-mandatory gap-[var(--gap)] overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible">
+              {[
+                { src: "/flechettes.jpg", alt: "La borne de fléchettes électronique de La Viennoise" },
+                { src: "/vitrail.jpg", alt: "Un vitrail aux tons verts et orangés accroché au mur en pierre" },
+                { src: "/enseigne.jpg", alt: "L'enseigne de La Viennoise, café-bar : un micro, une guitare et des boules de pétanque dessinés" },
+              ].map((p) => (
+                <div key={p.src} className="vt-photo !min-h-0 aspect-[3/4] w-[78vw] shrink-0 snap-center md:w-auto">
+                  <Image src={p.src} alt={p.alt} fill sizes="(min-width: 48rem) 33vw, 78vw" className="object-cover" />
+                </div>
+              ))}
             </div>
-            <div className="vt-pane pane-blue flex flex-col justify-end">
+            <div className="vt-pane pane-blue">
               <h2 className="vt-d text-[clamp(2rem,6vw,3.5rem)]">La salle</h2>
-              <p className="mt-5 max-w-md text-xl">
-                Pierre apparente, vitraux, scène au fond. Et une borne de fléchettes pour patienter
-                entre deux morceaux.
+              <p className="mt-5 max-w-xl text-xl">
+                Pierre apparente, vitraux, scène au fond. Une borne de fléchettes pour patienter entre
+                deux morceaux, et une enseigne qui annonce la couleur : un micro, une guitare, des
+                boules de pétanque.
               </p>
             </div>
           </section>
