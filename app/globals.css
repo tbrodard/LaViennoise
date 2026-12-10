@@ -83,10 +83,10 @@ html { scroll-behavior: smooth; }
 /* --- Site vitrine : « vitrail » (panneaux colorés séparés par des filets noirs) --- */
 .vt {
   --k: #0b0b0e;
-  --blue: #2430ff;
-  --orange: #ff8a1f;
-  --sand: #d9c59c;
-  --paper: #f4eedd;
+  --blue: #16204f;
+  --orange: #e5832a;
+  --sand: #d6c8a4;
+  --paper: #e9dfc7;
   --ink: #0b0b0e;
   --gap: 6px;
   background: var(--k);
@@ -113,6 +113,8 @@ html { scroll-behavior: smooth; }
 .pane-sand { background: var(--sand); color: var(--ink); }
 .pane-paper { background: var(--paper); color: var(--ink); }
 .pane-ink { background: #15151c; color: var(--paper); }
+.pane-ink .vt-btn.alt { border-color: var(--paper); color: var(--paper) !important; }
+.pane-ink .vt-btn.alt:hover { background: var(--paper); color: var(--ink) !important; }
 .vt-lbl { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .vt-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -121,10 +123,12 @@ html { scroll-behavior: smooth; }
   border: 3px solid var(--ink); background: var(--ink); color: var(--paper) !important;
 }
 .vt-btn.alt { background: transparent; color: var(--ink) !important; }
+.vt-btn.hot { background: var(--orange); color: var(--ink) !important; border-color: var(--orange); }
+.vt-btn.hot:hover { background: var(--paper); border-color: var(--paper); }
 .vt-btn:hover { background: var(--paper); color: var(--ink) !important; }
 .vt-checker {
-  height: 1.5rem;
-  background: repeating-conic-gradient(var(--k) 0 25%, var(--paper) 0 50%) 0 0 / 1.5rem 1.5rem;
+  height: 1rem;
+  background: repeating-conic-gradient(var(--k) 0 25%, var(--paper) 0 50%) 0 0 / 1rem 1rem;
 }
 .vt-mark {
   display: inline-block; width: 1.15rem; height: 1.15rem; flex: none;
@@ -132,7 +136,7 @@ html { scroll-behavior: smooth; }
   border: 2px solid var(--paper);
 }
 .vt-photo { position: relative; overflow: hidden; background: var(--k); min-height: 22rem; }
-.vt-photo::after { content: ""; position: absolute; inset: 0.75rem; border: 3px solid var(--orange); pointer-events: none; }
+.vt-photo::after { content: ""; position: absolute; inset: 0.75rem; border: 2px solid rgba(233, 223, 199, 0.5); pointer-events: none; }
 .vt-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 @media (min-width: 48rem) {
   .vt-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

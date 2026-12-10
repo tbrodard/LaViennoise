@@ -87,7 +87,7 @@ export default function Home() {
               </h1>
             </div>
 
-            <div className="vt-pane pane-orange">
+            <div className="vt-pane pane-paper">
               <p className="vt-lbl">
                 Prochaine soirée · {quand}
               </p>
@@ -97,7 +97,7 @@ export default function Home() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 {next.type === "Scène ouverte" && (
-                  <Link href="/evenements" className="vt-btn">
+                  <Link href="/evenements" className="vt-btn hot">
                     S&apos;inscrire pour jouer
                   </Link>
                 )}
@@ -133,15 +133,15 @@ export default function Home() {
 
           {/* Programme */}
           <section className="vt-grid vt-two">
-            <div className="vt-pane pane-sand">
+            <div className="vt-pane pane-ink">
               <h2 className="vt-d text-[clamp(2rem,6vw,3.5rem)]">Karaoké</h2>
               <p className="mt-5 max-w-md text-lg">
                 Des classiques français aux tubes qu&apos;on reprend en chœur. Tu t&apos;inscris au bar,
                 on t&apos;appelle, le micro est à toi. Personne ne juge.
               </p>
-              <p className="vt-lbl mt-6">{bar.karaoke.quand}</p>
+              <p className="vt-lbl mt-6 text-[var(--orange)]">{bar.karaoke.quand}</p>
             </div>
-            <div className="vt-pane pane-paper">
+            <div className="vt-pane pane-ink">
               <h2 className="vt-d text-[clamp(2rem,6vw,3.5rem)]">
                 Scène
                 <br />
@@ -152,14 +152,14 @@ export default function Home() {
                 chanteurs, débutants ou confirmés : viens jouer quelques morceaux. Sono, micros et
                 batterie sur place.
               </p>
-              <Link href="/evenements" className="vt-btn mt-6">
+              <Link href="/evenements" className="vt-btn hot mt-6">
                 S&apos;inscrire pour jouer
               </Link>
             </div>
           </section>
 
           {/* Agenda */}
-          <section id="agenda" className="vt-pane pane-ink">
+          <section id="agenda" className="vt-pane pane-sand">
             <h2 className="vt-d text-[clamp(2rem,6vw,3.5rem)]">Agenda</h2>
             <ol className="mt-8">
               {agenda.map((e) => {
@@ -167,9 +167,9 @@ export default function Home() {
                 return (
                   <li
                     key={e.iso + e.type}
-                    className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-t-2 border-[var(--paper)]/25 py-4 sm:grid-cols-[14rem_1fr_auto]"
+                    className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-t-2 border-[var(--ink)]/20 py-4 sm:grid-cols-[14rem_1fr_auto]"
                   >
-                    <time dateTime={e.iso} className="vt-d text-2xl text-[var(--orange)]">
+                    <time dateTime={e.iso} className="vt-d text-2xl text-[var(--blue)]">
                       {d.courte}
                     </time>
                     <span className="col-start-1 row-start-2 text-lg font-semibold sm:col-start-auto sm:row-start-auto">
@@ -183,7 +183,7 @@ export default function Home() {
           </section>
 
           {/* Carte */}
-          <section id="carte" className="vt-pane pane-paper">
+          <section id="carte" className="vt-pane pane-ink">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="vt-d text-[clamp(2rem,6vw,3.5rem)]">Carte</h2>
               <p className="vt-lbl">Prix en CHF</p>
@@ -191,12 +191,12 @@ export default function Home() {
             <div className="mt-8 grid gap-x-12 gap-y-10 sm:grid-cols-2">
               {bar.carte.map((c) => (
                 <div key={c.titre}>
-                  <h3 className="vt-lbl mb-3 border-b-4 border-[var(--blue)] pb-2 text-[var(--blue)]">{c.titre}</h3>
+                  <h3 className="vt-lbl mb-3 border-b-2 border-[var(--paper)]/30 pb-2 text-[var(--orange)]">{c.titre}</h3>
                   <ul>
                     {c.items.map((i) => (
                       <li key={i.nom} className="flex items-baseline gap-3 py-1.5">
                         <span>{i.nom}</span>
-                        <span aria-hidden className="min-w-4 flex-1 border-b-2 border-dotted border-[var(--ink)]/30" />
+                        <span aria-hidden className="min-w-4 flex-1 border-b-2 border-dotted border-[var(--paper)]/30" />
                         <span className="font-bold tabular-nums">{i.prix}</span>
                       </li>
                     ))}
@@ -227,7 +227,7 @@ export default function Home() {
           </section>
 
           {/* Contact */}
-          <section id="contact" className="vt-pane pane-orange">
+          <section id="contact" className="vt-pane pane-paper">
             <h2 className="vt-d text-[clamp(2rem,6vw,3.5rem)]">Contact</h2>
             <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
               <div>
